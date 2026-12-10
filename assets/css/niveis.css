@@ -1,0 +1,69 @@
+.niveis p {
+  font-size: 1.15rem !important;
+  margin-bottom: 0.55rem;
+  color: var(--cor-texto);
+}
+.cardlvl.card {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+.cardlvl.card:hover {
+  transform: translateY(-2px);
+}
+.cardlvl .card-body {
+  padding: 0.9rem 1.05rem;
+}
+.cardlvl .card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: var(--cor-texto);
+}
+.cardlvl .card-text {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  margin-bottom: 0.65rem;
+  color: var(--cor-texto-secundario);
+}
+.dificuldade {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.bolinha {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dificuldade-facil {
+  color: var(--cor-sucesso);
+}
+.dificuldade-facil .bolinha {
+  background-color: var(--cor-sucesso);
+}
+.dificuldade-medio {
+  color: var(--cor-aviso);
+}
+.dificuldade-medio .bolinha {
+  background-color: var(--cor-aviso);
+}
+.dificuldade-dificil {
+  color: var(--cor-erro);
+}
+.dificuldade-dificil .bolinha {
+  background-color: var(--cor-erro);
+}
+.cardlvl .btnatv {
+  border-color: var(--cor-borda) !important;
+  padding-top: 0.6rem !important;
+  margin-top: 0.6rem !important;
+}
+.cardlvl .btnatv .btnstart {
+  padding: 0.38rem 0.9rem;
+  font-size: 0.85rem;
+}

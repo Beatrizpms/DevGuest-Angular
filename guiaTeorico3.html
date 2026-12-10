@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Página de estudos de Angular" />
+  <title>DevQuest Angular • Nível 3</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="./assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/css/import.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar-custom" aria-label="Navegação principal">
+    <div class="navbar-conteudo">
+      <a class="navbar-logo" href="index.html">DevQuest <span>Angular</span></a>
+      <div class="navbar-links">
+         <a href="minhaPagina.html">Minha página</a>
+         <a href="index.html">atividades</a>
+      </div>
+      <div class="controle-tema">
+        <button id="btnTema" class="btn-tema" type="button" aria-label="Ativar modo noite" aria-pressed="false">
+          <span class="btn-tema-sol" aria-hidden="true">🌞</span>
+          <span class="btn-tema-bolinha" aria-hidden="true"></span>
+        </button>
+        <span class="btn-tema-lua" aria-hidden="true">🌙</span>
+      </div>
+    </div>
+  </nav>
+<main class="container py-4 py-lg-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-xl-11">
+        <div class="mb-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <span class="badge rounded-pill text-bg-danger px-3 py-2">
+              DevQuest Angular • Nível 1 • Guia Teórico 3
+            </span>
+            <div class="d-flex align-items-center gap-3 small">
+              <a href="index.html" class="text-decoration-none">
+                <i class="bi bi-arrow-left me-1"></i>Voltar aos níveis
+              </a>
+            </div>
+          </div>
+          <h1 class="h2 fw-bold mb-2">
+            Guia Teórico 3: Rotas, Guards, Ciclo de Vida e Desempenho
+          </h1>
+          <p class="mb-0">
+            Consulte analogias diretas e a tabela de sintaxe antes ou durante a resolução da
+            Atividade 3.
+          </p>
+        </div>
+        <section class="card card_atv1 mb-4" aria-labelledby="titulo-analogias-guia3">
+          <div class="card-body p-4 p-lg-5">
+            <h2 id="titulo-analogias-guia3" class="h4 fw-bold mb-3">
+              <i class="bi bi-lightbulb me-2"></i>Analogias para Entender Rápido
+            </h2>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <div class="p-3 border rounded-4 h-100">
+                  <h3 class="h6 fw-bold mb-1">1. Rotas e Navegação — As placas e o palco da rua</h3>
+                  <p class="small mb-0">
+                    <code>routerLink</code> funciona como a placa que leva a outro endereço, e
+                    <code>&lt;router-outlet&gt;</code> é o espaço reservado onde o componente da rota
+                    entra em cena.
+                  </p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="p-3 border rounded-4 h-100">
+                  <h3 class="h6 fw-bold mb-1">2. Guards e Resolvers — O porteiro e a entrega prévia</h3>
+                  <p class="small mb-0">
+                    Um guard (<code>canActivate</code>) atua como porteiro que libera ou bloqueia a
+                    passagem, enquanto o resolver (<code>resolve</code>) prepara os dados antes de
+                    abrir a porta.
+                  </p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="p-3 border rounded-4 h-100">
+                  <h3 class="h6 fw-bold mb-1">3. Composição e Ciclo de Vida — O quadro e as fases da obra</h3>
+                  <p class="small mb-0">
+                    <code>&lt;ng-content&gt;</code> encaixa conteúdo externo dentro de um componente
+                    reutilizável, e ganchos como <code>ngOnDestroy</code> limpam recursos quando ele sai
+                    de cena.
+                  </p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="p-3 border rounded-4 h-100">
+                  <h3 class="h6 fw-bold mb-1">4. Organização e Desempenho — A mala sob medida</h3>
+                  <p class="small mb-0">
+                    Carregar rotas sob demanda com <code>loadComponent</code> evita levar tudo de uma
+                    vez no início, e <code>track</code> no <code>@for</code> evita reconstruir itens
+                    sem necessidade.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="card card_atv1 mb-4" aria-labelledby="titulo-tabela-guia3">
+          <div class="card-body p-4 p-lg-5">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <h2 id="titulo-tabela-guia3" class="h4 fw-bold mb-0">
+                <i class="bi bi-table me-2"></i>Tabela de Sintaxe e Explicações
+              </h2>
+              <span id="contadorSintaxeGuia2" class="small fw-semibold"></span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th scope="col">Etapa</th>
+                    <th scope="col">Sintaxe</th>
+                    <th scope="col">O que significa</th>
+                    <th scope="col">Explicação simples</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-etapa-tabela="1. Rotas e Navegação">
+                    <td>1. Rotas e Navegação</td>
+                    <td><code>routerLink="/rota"</code></td>
+                    <td>Navegação declarativa no template</td>
+                    <td>Direciona para a rota informada sem recarregar a página inteira.</td>
+                  </tr>
+                  <tr data-etapa-tabela="1. Rotas e Navegação">
+                    <td>1. Rotas e Navegação</td>
+                    <td><code>&lt;router-outlet&gt;&lt;/router-outlet&gt;</code></td>
+                    <td>Espaço da rota ativa</td>
+                    <td>Renderiza o componente correspondente à URL acessada no momento.</td>
+                  </tr>
+                  <tr data-etapa-tabela="1. Rotas e Navegação">
+                    <td>1. Rotas e Navegação</td>
+                    <td><code>inject(Router).navigate(['/rota'])</code></td>
+                    <td>Navegação programática</td>
+                    <td>Dispara a troca de rota a partir da lógica do componente ou serviço.</td>
+                  </tr>
+                  <tr data-etapa-tabela="2. Guards e Resolvers">
+                    <td>2. Guards e Resolvers</td>
+                    <td><code>canActivate: [authGuard]</code></td>
+                    <td>Guarda de ativação da rota</td>
+                    <td>Autoriza ou bloqueia a entrada na rota antes de carregar o destino.</td>
+                  </tr>
+                  <tr data-etapa-tabela="2. Guards e Resolvers">
+                    <td>2. Guards e Resolvers</td>
+                    <td><code>resolve: { dados: dadosResolver }</code></td>
+                    <td>Pré-carregamento de dados</td>
+                    <td>Busca ou prepara informações antes de ativar a rota e exibir a tela.</td>
+                  </tr>
+                  <tr data-etapa-tabela="3. Composição Avançada e Ciclo de Vida">
+                    <td>3. Composição Avançada e Ciclo de Vida</td>
+                    <td><code>&lt;ng-content&gt;&lt;/ng-content&gt;</code></td>
+                    <td>Projeção de conteúdo</td>
+                    <td>Insere o HTML passado de fora dentro de um componente reutilizável.</td>
+                  </tr>
+                  <tr data-etapa-tabela="3. Composição Avançada e Ciclo de Vida">
+                    <td>3. Composição Avançada e Ciclo de Vida</td>
+                    <td><code>ngOnInit()</code></td>
+                    <td>Inicialização do componente</td>
+                    <td>Roda na preparação inicial do componente após a entrada de dados.</td>
+                  </tr>
+                  <tr data-etapa-tabela="3. Composição Avançada e Ciclo de Vida">
+                    <td>3. Composição Avançada e Ciclo de Vida</td>
+                    <td><code>ngOnDestroy()</code></td>
+                    <td>Encerramento e limpeza</td>
+                    <td>Executa ao destruir o componente para liberar assinaturas ou timers.</td>
+                  </tr>
+                  <tr data-etapa-tabela="4. Organização e Desempenho">
+                    <td>4. Organização e Desempenho</td>
+                    <td><code>loadComponent: () =&gt; import('...')</code></td>
+                    <td>Lazy loading de componente</td>
+                    <td>Carrega o código da rota apenas quando o usuário acessa aquele caminho.</td>
+                  </tr>
+                  <tr data-etapa-tabela="4. Organização e Desempenho">
+                    <td>4. Organização e Desempenho</td>
+                    <td><code>@for (item of lista; track item.id)</code></td>
+                    <td>Rastreamento eficiente de lista</td>
+                    <td>Ajuda o Angular a identificar itens e atualizar o DOM com menos custo.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+             <div class="mt-4 d-flex flex-wrap gap-2">
+              <a href="atividade3.html" class="btn btn-danger rounded-pill px-4">
+                Ir para a Atividade Interativa
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape-linha">
+        <div class="rodape-esquerda">
+          <a class="rodape-logo" href="index.html">DevQuest <span>Angular</span></a>
+          <p class="rodape-autoria">
+            Desenvolvido por Beatriz de Pontes Militão da Silva
+          </p>
+        </div>
+        <p class="rodape-direitos">
+          &copy; 2026. Todos os direitos reservados a Cast
+        </p>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/atividade3.js"></script>
+  <script src="assets/js/navbar.js"></script>
+</body>
+</html>

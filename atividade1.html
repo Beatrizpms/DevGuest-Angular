@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Página de estudos de Angular" />
+  <title>DevQuest Angular • Nível 1</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="./assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/css/import.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar-custom" aria-label="Navegação principal">
+    <div class="navbar-conteudo">
+      <a class="navbar-logo" href="index.html">DevQuest <span>Angular</span></a>
+      <div class="navbar-links">
+        <a href="minhaPagina.html">Minha página</a>
+        <a href="index.html">atividades</a>
+      </div>
+      <div class="controle-tema">
+        <button id="btnTema" class="btn-tema" type="button" aria-label="Ativar modo noite" aria-pressed="false">
+          <span class="btn-tema-sol" aria-hidden="true">🌞</span>
+          <span class="btn-tema-bolinha" aria-hidden="true"></span>
+        </button>
+        <span class="btn-tema-lua" aria-hidden="true">🌙</span>
+      </div>
+    </div>
+  </nav>
+  <main class="container py-5">
+    <section class="hero-atv mb-5">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <a href="index.html" class="voltar-niveis text-decoration-none">
+            <i class="bi bi-arrow-left"></i>
+            Voltar aos níveis
+          </a>
+          <div class="mt-3">
+            <span class="badgeatv badge"> Nível 1 • Fácil </span>
+          </div>
+          <h1 class="display-5 fw-bold mt-3">
+            Fundamentos de <span class="texthero">Angular</span>
+          </h1>
+          <p class="lead">
+            Componentes e templates, interpolação e bindings, controle de
+            fluxo e signals.
+          </p>
+          <div class="d-flex justify-content-between align-items-center mb-2 mt-4">
+            <span class="fw-semibold"> Seu progresso </span>
+            <span id="textoProgresso" class="fw-semibold"> 0% </span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="Progresso da atividade" aria-valuenow="0"
+            aria-valuemin="0" aria-valuemax="100">
+            <div id="barraProgresso" class="progress-bar colorbar" style="width: 0%">
+              0%
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 text-center">
+          <img src="assets/img/banners/logoAngular.png" alt="Angular" class="hero-img" />
+        </div>
+      </div>
+    </section>
+    <section class="como-funciona mb-5">
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="passo d-flex align-items-center gap-3">
+            <i class="bi bi-book passo-icon"></i>
+            <div>
+              <h6 class="mb-1">Leia a teoria</h6>
+              <p class="mb-0">Entenda os conceitos.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="passo d-flex align-items-center gap-3">
+            <i class="bi bi-code-slash passo-icon"></i>
+            <div>
+              <h6 class="mb-1">Resolva os desafios</h6>
+              <p class="mb-0">2 questões por tema.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="passo d-flex align-items-center gap-3">
+            <i class="bi bi-check-circle passo-icon"></i>
+            <div>
+              <h6 class="mb-1">Confira o feedback</h6>
+              <p class="mb-0">Veja o resultado.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="passo d-flex align-items-center gap-3">
+            <i class="bi bi-trophy passo-icon"></i>
+            <div>
+              <h6 class="mb-1">Conclua a etapa</h6>
+              <p class="mb-0">Avance para o próximo tema.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="card shadow-sm mb-4" data-etapa="componentes-templates">
+      <div class="card_atv1 card-body">
+        <span class="badge badgeatv mb-2"> Etapa 1 </span>
+        <h2 class="h3 mb-4">Componentes e Templates</h2>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="atv-card">
+              <h4 class="h5 mb-3">
+                <i class="bi bi-book"></i>
+                Teoria
+              </h4>
+              <p>
+                Um <strong>componente</strong> reúne a lógica em TypeScript e
+                o template HTML que define o que aparece na tela.
+              </p>
+              <p>
+                No decorator <code class="codes">@Component</code>, o
+                <code class="codes">selector</code> define a tag HTML e o
+                template define a estrutura visual.
+              </p>
+              <pre class="bg-body-tertiary rounded p-3">
+                <code class="codes" id="codebox">@Component({
+                 selector: 'app-boas-vindas',
+                 template: '&lt;h2&gt;Olá, Angular!&lt;/h2&gt;'
+                 })
+                </code>
+              </pre>
+              <div class="dica-box mt-3">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <i class="bi bi-lightbulb-fill"></i>
+                  <strong>Dica</strong>
+                </div>
+                <p class="mb-0">
+                  Use <code class="codes">template</code> para HTML curto
+                  inline e <code class="codes">templateUrl</code> para apontar
+                  um arquivo <code class="codes">.html</code> externo.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="atv-card mb-4">
+              <h4 class="h5 mb-3">
+                <i class="bi bi-code-slash"></i>
+                Prática 1.1 — Selector do componente
+              </h4>
+              <p class="p_atv">
+                Escreva a linha que define o selector como
+                <code class="codes">'app-card'</code>.
+              </p>
+              <label for="respostaComponenteQ1" class="form-label">
+                Digite o código:
+              </label>
+              <textarea id="respostaComponenteQ1" class="form-control" rows="2"
+                placeholder="Exemplo: selector: 'app-card'"></textarea>
+              <button type="button" id="verificarComponenteQ1" class="btn btnatv_1 mt-3">
+                Verificar resposta
+              </button>
+              <button type="button" id="limparComponenteQ1" class="btn btnatv_1 mt-3">
+                Limpar
+              </button>
+              <div id="resultadoComponenteQ1" class="mt-3" role="status" aria-live="polite"></div>
+            </div>
+            <div class="atv-card">
+              <h4 class="h5 mb-3">
+                <i class="bi bi-check-circle"></i>
+                Prática 1.2 — Template do componente
+              </h4>
+              <p>
+                Qual propriedade do <code class="codes">@Component</code> é
+                usada para informar o caminho de um arquivo HTML externo?
+              </p>
+              <div class="d-grid gap-2">
+                <button type="button" class="btn btnalt alternativa-comp-q2" data-resposta="incorreta">
+                  htmlFile
+                </button>
+                <button type="button" class="btn btnalt alternativa-comp-q2" data-resposta="correta">
+                  templateUrl
+                </button>
+                <button type="button" class="btn btnalt alternativa-comp-q2" data-resposta="incorreta">
+                  viewPath
+                </button>
+                <button type="button" class="btn btnalt alternativa-comp-q2" data-resposta="incorreta">
+                  renderHtml
+                </button>
+              </div>
+              <div id="resultadoComponenteQ2" class="mt-3" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="card shadow-sm mb-4" data-etapa="interpolacao-bindings">
+      <div class="card_atv1 card-body">
+        <span class="badge badgeatv mb-3"> Etapa 2 </span>
+        <h2 class="h3 mb-4">Interpolação ({{ }}) e Bindings</h2>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="atv-card">
+              <h4 class="h5 mb-3">
+                <i class="bi bi-book"></i>
+                Teoria
+              </h4>
+              <p>
+                No template, você exibe valores com
+                <code class="codes">{{ }}</code>, liga propriedades do
+                elemento com <code class="codes">[propriedade]="valor"</code> e
+                escuta eventos com <code class="codes">(evento)="acao()"</code>.
+              </p>
+              <div class="table-responsive mb-3">
+                <table class="table table-bordered align-middle">
+                  <thead>
+                    <tr>
+                      <th>Recurso</th>
+                      <th>Exemplo no HTML</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Interpolação</td>
+                      <td><code>{{ titulo }}</code></td>
+                    </tr>
+                    <tr>
+                      <td>Property Binding</td>
+                      <td><code>[disabled]="bloqueado"</code></td>
+                    </tr>
+                    <tr>
+                      <td>Event Binding</td>
+                      <td><code>(click)="enviar()"</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="dica-box mt-3">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <i class="bi bi-lightbulb-fill"></i>
+                  <strong>Dica</strong>
+                </div>
+                <p class="mb-0">
+                  <code class="codes">[ ]</code> leva dados do componente para o
+                  HTML; <code class="codes">( )</code> leva eventos do HTML
+                  para o componente.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="atv-card mb-4">
+              <h4 class="h5 mb-3">
+                <i class="bi bi-check-circle"></i>
+                Prática 2.1 — Interpolação
+              </h4>
+              <p>
+                Como exibir o valor da propriedade
+                <code class="codes">usuario</code> no texto do HTML?
+              </p>
+              <div class="d-grid gap-2">
+                <button type="button" class="btn btnalt alternativa-bind-q1" data-resposta="incorreta">
+                  [usuario]
+                </button>
+                <button type="button" class="btn btnalt alternativa-bind-q1" data-resposta="correta">
+                  {{ usuario }}
+                </button>
+                <button type="button" class="btn btnalt alternativa-bind-q1" data-resposta="incorreta">
+                  (usuario)
+                </button>
+                <button type="button" class="btn btnalt alternativa-bind-q1" data-resposta="incorreta">
+                  #usuario
+                </button>
+              </div>
+              <div id="resultadoBindingQ1" class="mt-3" role="status" aria-live="polite"></div>
+            </div>
+            <div class="atv-card">
+              <h4 class="h5 mb-3">
+                <i class="bi bi-code-slash"></i>
+                Prática 2.2 — Property Binding
+              </h4>
+              <p class="p_atv">
+                Escreva o binding para desabilitar um elemento usando a
+                variável <code class="codes">desativado</code>.
+              </p>
+              <label for="respostaBindingQ2" class="form-label">
+                Digite o código:
+              </label>
+              <input type="text" id="respostaBindingQ2" class="form-control"
+                placeholder="Exemplo: [disabled]=&quot;desativado&quot;" />
+              <button type="button" id="verificarBindingQ2" class="btn btnatv_1 mt-3">
+                Verificar resposta
+              </button>
+              <div id="resultadoBindingQ2" class="mt-3" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="card shadow-sm mb-4" data-etapa="controle-fluxo">
+      <div class="card_atv1 card-body">
+        <span class="badge badgeatv mb-3"> Etapa 3 </span>
+        <h2 class="h3 mb-4">Controle de Fluxo / Diretivas</h2>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="atv-card">
+              <h4 class="h5 mb-3">
+                <i class="bi bi-book"></i>
+                Teoria
+              </h4>
+              <p>
+                No template, você controla renderização condicional e listas
+                com os blocos de controle de fluxo do Angular.
+              </p>
+              <pre class="bg-body-tertiary rounded p-3">
+                <code class="calc">@if (logado) {
+                  &lt;p&gt;Bem-vindo!&lt;/p&gt;
+                  } @else {
+                  &lt;p&gt;Faça login.&lt;/p&gt;
+                  }
+                  @for (item of itens; track item.id) {
+                  &lt;li&gt;{{ item.nome }}&lt;/li&gt;
+                  }
+                </code>
+              </pre>
+              <div class="dica-box mt-3">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <i class="bi bi-lightbulb-fill"></i>
+                  <strong>Dica</strong>
+                </div>
+                <p class="mb-0">
+                  No <code class="codes">@for</code>, a expressão após
+                  <code class="codes">track</code> ajuda o Angular a
+                  identificar cada item com eficiência.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="atv-card mb-4">
+              <h4 class="h5 mb-3">
+                <i class="bi bi-question-circle"></i>
+                Prática 3.1 — Condicional no template
+              </h4>
+              <p>
+                Qual bloco exibe um trecho do template apenas quando
+                <code class="codes">temErro</code> for verdadeiro?
+              </p>
+              <div class="d-grid gap-2">
+                <button type="button" class="btn btnatv_1 alternativa-fluxo-q1" data-resposta="correta">
+                  @if (temErro) { ... }
+                </button>
+                <button type="button" class="btn btnatv_1 alternativa-fluxo-q1" data-resposta="incorreta">
+                  @switch (temErro) { ... }
+                </button>
+              </div>
+              <div id="resultadoFluxoQ1" class="mt-3" role="status" aria-live="polite"></div>
+            </div>
+            <div class="atv-card">
+              <h4 class="h5 mb-3">
+                <i class="bi bi-code-slash"></i>
+                Prática 3.2 — Repetição com @for
+              </h4>
+              <p class="p_atv">
+                Complete o cabeçalho para percorrer
+                <code class="codes">tarefas</code> rastreando por
+                <code class="codes">tarefa.id</code>.
+              </p>
+              <label for="respostaFluxoQ2" class="form-label">
+                Digite o cabeçalho do @for:
+              </label>
+              <input type="text" id="respostaFluxoQ2" class="form-control"
+                placeholder="Exemplo: @for (tarefa of tarefas; track tarefa.id)" />
+              <button type="button" id="verificarFluxoQ2" class="btn btnatv_1 mt-3">
+                Verificar resposta
+              </button>
+              <div id="resultadoFluxoQ2" class="mt-3" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="card shadow-sm mb-4" data-etapa="signals">
+      <div class="card_atv1 card-body">
+        <span class="badge badgeatv mb-3"> Etapa 4 </span>
+        <h2 class="h3 mb-4">Signals (estado reativo básico)</h2>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="atv-card">
+              <h4 class="h5 mb-3">
+                <i class="bi bi-book"></i>
+                Teoria
+              </h4>
+              <p>
+                Um <strong>Signal</strong> guarda um valor reativo e notifica o
+                Angular quando esse valor muda.
+              </p>
+              <pre class="text_cond bg-body-tertiary rounded p-3">
+                <code class="calc">const contador = signal(0);
+                 // Ler o valor chamando como função:
+                 contador();// Substituir o valor:
+                 contador.set(10);// Atualizar a partir do valor anterior:
+                 contador.update((atual) =&gt; atual + 1);
+                </code>
+              </pre>
+              <div class="dica-box mt-3">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <i class="bi bi-lightbulb-fill"></i>
+                  <strong>Dica</strong>
+                </div>
+                <p class="mb-0">
+                  Para ler o valor de um signal, chame-o como função:
+                  <code class="codes">contador()</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="atv-card mb-4">
+              <h4 class="h5 mb-3">
+                <i class="bi bi-code-slash"></i>
+                Prática 4.1 — Criar um signal
+              </h4>
+              <p class="p_atv">
+                Crie um signal chamado <code class="codes">contador</code>
+                iniciando com <code class="codes">0</code>.
+              </p>
+              <label for="respostaSignalQ1" class="form-label">
+                Digite o código:
+              </label>
+              <input type="text" id="respostaSignalQ1" class="form-control"
+                placeholder="Exemplo: const contador = signal(0);" />
+              <button type="button" id="verificarSignalQ1" class="btn btnatv_1 mt-3">
+                Verificar resposta
+              </button>
+              <div id="resultadoSignalQ1" class="mt-3" role="status" aria-live="polite"></div>
+            </div>
+            <div class="atv-card">
+              <h4 class="h5 mb-3">
+                <i class="bi bi-question-circle"></i>
+                Prática 4.2 — Atualizar signal
+              </h4>
+              <p>
+                Qual método substitui diretamente o valor atual de um signal
+                por um novo valor?
+              </p>
+              <div class="d-grid gap-2">
+                <button type="button" class="btn btnatv_1 alternativa-signal-q2" data-resposta="correta">
+                  .set(novoValor)
+                </button>
+                <button type="button" class="btn btnatv_1 alternativa-signal-q2" data-resposta="incorreta">
+                  .push(novoValor)
+                </button>
+              </div>
+              <div id="resultadoSignalQ2" class="mt-3" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="text-center mb-4">
+      <button id="reiniciarAtividade" class="btn btn-outline-danger" type="button">
+        <i class="bi bi-arrow-counterclockwise"></i>
+        Reiniciar atividade
+      </button>
+    </div>
+  </main>
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape-linha">
+        <div class="rodape-esquerda">
+          <a class="rodape-logo" href="index.html">DevQuest <span>Angular</span></a>
+          <p class="rodape-autoria">
+            Desenvolvido por Beatriz de Pontes Militão da Silva
+          </p>
+        </div>
+        <p class="rodape-direitos">
+          &copy; 2026. Todos os direitos reservados a Cast
+        </p>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/atividade1.js"></script>
+  <script src="assets/js/navbar.js"></script>
+</body>
+</html>

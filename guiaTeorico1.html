@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia Teórico • DevQuest Angular — Nível 1</title>
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="./assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/css/import.css" rel="stylesheet" />
+</head>
+<body>
+   <nav class="navbar-custom" aria-label="Navegação principal">
+    <div class="navbar-conteudo">
+      <a class="navbar-logo" href="index.html">DevQuest <span>Angular</span></a>
+      <div class="navbar-links">
+        <a href="minhaPagina.html">Minha página</a>
+        <a href="index.html">atividades</a>
+      </div>
+      <div class="controle-tema">
+        <button id="btnTema" class="btn-tema" type="button" aria-label="Ativar modo noite" aria-pressed="false">
+          <span class="btn-tema-sol" aria-hidden="true">🌞</span>
+          <span class="btn-tema-bolinha" aria-hidden="true"></span>
+        </button>
+        <span class="btn-tema-lua" aria-hidden="true">🌙</span>
+      </div>
+    </div>
+  </nav>
+  <main class="container py-4 py-lg-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10">
+        <div class="mb-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <span class="badge rounded-pill text-bg-danger px-3 py-2">
+              DevQuest Angular • Nível 1 • Guia Teórico
+            </span>
+            <a href="index.html" class="text-decoration-none small">
+              <i class="bi bi-arrow-left me-1"></i>Voltar aos níveis
+            </a>
+          </div>
+          <h1 class="h2 fw-bold mb-2">Guia Teórico: Fundamentos do Angular</h1>
+          <p class="mb-0">
+            Entenda os conceitos centrais com analogias simples e use a tabela de sintaxe como consulta
+            rápida durante os exercícios.
+          </p>
+        </div>
+        <section class="card card_atv1 mb-4" aria-labelledby="titulo-analogias">
+          <div class="card-body p-4">
+            <h2 id="titulo-analogias" class="h4 fw-bold mb-3">
+              <i class="bi bi-lightbulb me-2"></i>Analogias para Entender Rápido
+            </h2>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <div class="p-3 border rounded-4 h-100">
+                  <h3 class="h6 fw-bold mb-1">1. Components e Templates — O ator e o figurino</h3>
+                  <p class="small mb-0">
+                    O <strong>Component</strong> é como o <strong>ator</strong> que guarda os dados e decide o que acontece;
+                    o <strong>Template</strong> (HTML) é o <strong>figurino e o cenário</strong> que exibe isso na tela.
+                  </p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="p-3 border rounded-4 h-100">
+                  <h3 class="h6 fw-bold mb-1">2. Interpolação e Bindings — A vitrine e os fios</h3>
+                  <p class="small mb-0">
+                    Imagine uma <strong>vitrine ligada ao estoque</strong>: a interpolação (<code>{{ }}</code>) é a
+                    <strong>plaquinha</strong> na vitrine, enquanto bindings levam dados do código para a tela (<code>[]</code>)
+                    ou reagem a ações do usuário (<code>()</code>).
+                  </p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="p-3 border rounded-4 h-100">
+                  <h3 class="h6 fw-bold mb-1">3. Controle de Fluxo e Diretivas — Porteiro e linha de montagem</h3>
+                  <p class="small mb-0">
+                    O controle de fluxo atua como <strong>porteiro</strong> (<code>@if</code> / <code>@switch</code>) e
+                    <strong>linha de montagem</strong> (<code>@for</code>) para blocos e listas, enquanto diretivas funcionam
+                    como <strong>etiquetas</strong> que ajustam comportamentos ou estilos.
+                  </p>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="p-3 border rounded-4 h-100">
+                  <h3 class="h6 fw-bold mb-1">4. Signals — O sensor inteligente</h3>
+                  <p class="small mb-0">
+                    Pense em um <strong>termômetro inteligente</strong> ligado a um painel: quando o valor muda, ele avisa
+                    diretamente quem precisa atualizar na tela sem procurar no escuro.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="card card_atv1 mb-4" aria-labelledby="titulo-sintaxe">
+          <div class="card-body p-4">
+            <h2 id="titulo-sintaxe" class="h4 fw-bold mb-3">
+              <i class="bi bi-table me-2"></i>Tabela de Sintaxe e Explicações
+            </h2>
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th scope="col">Etapa</th>
+                    <th scope="col">Sintaxe</th>
+                    <th scope="col">O que significa</th>
+                    <th scope="col">Explicação simples</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1. Components e Templates</td>
+                    <td><code>@Component({ ... })</code></td>
+                    <td>Metadados do componente</td>
+                    <td>Marca a classe como um componente do Angular e configura seu comportamento visual.</td>
+                  </tr>
+                  <tr>
+                    <td>1. Components e Templates</td>
+                    <td><code>selector: 'app-card'</code></td>
+                    <td>Seletor HTML</td>
+                    <td>Define a tag <code>&lt;app-card&gt;&lt;/app-card&gt;</code> usada em outros templates.</td>
+                  </tr>
+                  <tr>
+                    <td>1. Components e Templates</td>
+                    <td><code>templateUrl</code> / <code>template</code></td>
+                    <td>HTML do componente</td>
+                    <td>Aponta para o arquivo HTML externo ou define o template direto no componente.</td>
+                  </tr>
+                  <tr>
+                    <td>2. Interpolação e Bindings</td>
+                    <td><code>{{ expressao }}</code></td>
+                    <td>Interpolação</td>
+                    <td>Exibe no texto da tela o valor de uma variável ou expressão do componente.</td>
+                  </tr>
+                  <tr>
+                    <td>2. Interpolação e Bindings</td>
+                    <td><code>[propriedade]="valor"</code></td>
+                    <td>Property binding</td>
+                    <td>Envia um valor do código para uma propriedade do elemento ou componente (código → tela).</td>
+                  </tr>
+                  <tr>
+                    <td>2. Interpolação e Bindings</td>
+                    <td><code>(evento)="acao()"</code></td>
+                    <td>Event binding</td>
+                    <td>Escuta eventos da tela (como clique) e chama um método no componente (tela → código).</td>
+                  </tr>
+                  <tr>
+                    <td>3. Controle de Fluxo e Diretivas</td>
+                    <td><code>@if (condicao) { ... }</code></td>
+                    <td>Condicional de template</td>
+                    <td>Exibe ou oculta um bloco do HTML de acordo com uma condição verdadeira ou falsa.</td>
+                  </tr>
+                  <tr>
+                    <td>3. Controle de Fluxo e Diretivas</td>
+                    <td><code>@for (item of lista; track item.id)</code></td>
+                    <td>Repetição de lista</td>
+                    <td>Repete o bloco para cada item da lista, usando <code>track</code> para rastrear cada item.</td>
+                  </tr>
+                  <tr>
+                    <td>3. Controle de Fluxo e Diretivas</td>
+                    <td><code>@switch (valor) { @case (...) }</code></td>
+                    <td>Seleção por casos</td>
+                    <td>Escolhe qual bloco renderizar comparando um valor a diferentes casos.</td>
+                  </tr>
+                  <tr>
+                    <td>3. Controle de Fluxo e Diretivas</td>
+                    <td><code>[ngClass]</code> / <code>[ngStyle]</code></td>
+                    <td>Classes e estilos dinâmicos</td>
+                    <td>Aplica ou remove classes CSS e estilos com base em condições ou objetos.</td>
+                  </tr>
+                  <tr>
+                    <td>4. Signals</td>
+                    <td><code>signal(valorInicial)</code></td>
+                    <td>Criação de signal</td>
+                    <td>Cria um estado reativo encapsulado que guarda e notifica mudanças de valor.</td>
+                  </tr>
+                  <tr>
+                    <td>4. Signals</td>
+                    <td><code>meuSignal()</code></td>
+                    <td>Leitura do signal</td>
+                    <td>Lê o valor atual do signal invocando-o como função no template ou no código.</td>
+                  </tr>
+                  <tr>
+                    <td>4. Signals</td>
+                    <td><code>.set(novoValor)</code> / <code>.update(fn)</code></td>
+                    <td>Atualização do signal</td>
+                    <td>Define um novo valor diretamente (<code>.set</code>) ou calcula com base no atual (<code>.update</code>).</td>
+                  </tr>
+                  <tr>
+                    <td>4. Signals</td>
+                    <td><code>computed(() =&gt; ...)</code></td>
+                    <td>Signal derivado</td>
+                    <td>Gera um valor calculado automaticamente sempre que os signals usados mudam.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="mt-4 d-flex flex-wrap gap-2">
+              <a href="atividade1.html" class="btn btn-danger rounded-pill px-4">
+                Ir para a Atividade Interativa
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+ <footer class="rodape">
+    <div class="container">
+      <div class="rodape-linha">
+        <div class="rodape-esquerda">
+          <a class="rodape-logo" href="index.html">DevQuest <span>Angular</span></a>
+          <p class="rodape-autoria">
+            Desenvolvido por Beatriz de Pontes Militão da Silva
+          </p>
+        </div>
+        <p class="rodape-direitos">
+          &copy; 2026. Todos os direitos reservados a Cast
+        </p>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/guiaTeorico1.js"></script>
+  <script src="assets/js/navbar.js"></script>
+</body>
+</html>

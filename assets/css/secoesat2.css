@@ -1,0 +1,203 @@
+section.card[data-etapa].card_atv1,
+section.card[data-etapa] .card_atv1,
+section.card[data-etapa] .card-body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+section.card[data-etapa] .atv-card {
+  background-color: transparent;
+  color: var(--cor-texto);
+}
+section.card[data-etapa] pre {
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+}
+section.card[data-etapa] .dica-box,
+section.card[data-etapa] .alert-warning,
+section.card[data-etapa] .dica {
+  background-color: rgba(221, 0, 49, 0.08);
+  border: 1.5px solid var(--cor-principal);
+  border-left: 5px solid var(--cor-erro);
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+  color: var(--cor-texto);
+}
+[data-tema="noite"] section.card[data-etapa] .dica-box,
+[data-tema="noite"] section.card[data-etapa] .alert-warning,
+[data-tema="noite"] section.card[data-etapa] .dica {
+  background-color: rgba(255, 77, 121, 0.14);
+  border-color: var(--cor-principal);
+  border-left-color: var(--cor-erro);
+  color: var(--cor-texto);
+}
+section.card[data-etapa] textarea.form-control,
+section.card[data-etapa] input[type="text"].form-control {
+  background-color: #ffffff;
+  color: #1f1a1d;
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 14px;
+  padding: 0.7rem 0.9rem;
+}
+section.card[data-etapa] textarea.form-control::placeholder,
+section.card[data-etapa] input[type="text"].form-control::placeholder {
+  color: #5e5358;
+}
+section.card[data-etapa] textarea.form-control:focus,
+section.card[data-etapa] input[type="text"].form-control:focus {
+  background-color: #ffffff;
+  color: #1f1a1d;
+  border-color: var(--cor-principal);
+  box-shadow: 0 0 0 0.2rem rgba(221, 0, 49, 0.2);
+}
+[data-tema="noite"] section.card[data-etapa] textarea.form-control:focus,
+[data-tema="noite"] section.card[data-etapa] input[type="text"].form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 77, 121, 0.25);
+}
+section.card[data-etapa] #verificarComponenteQ1,
+section.card[data-etapa] [id^="verificar"].btnatv_1 {
+  background-color: var(--cor-principal);
+  color: var(--cor-texto-botao);
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 1.35rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+section.card[data-etapa] #verificarComponenteQ1:hover,
+section.card[data-etapa] [id^="verificar"].btnatv_1:hover {
+  background-color: var(--cor-principal-hover);
+  color: var(--cor-texto-botao);
+}
+section.card[data-etapa] #limparComponenteQ1,
+section.card[data-etapa] [id^="limpar"].btnatv_1:not(.btn-limpar-respostas) {
+  display: none;
+}
+section.card[data-etapa] .btn-limpar-respostas {
+  background-color: transparent;
+  color: var(--cor-erro);
+  border: 1.5px solid var(--cor-erro);
+  border-radius: 999px;
+  padding: 0.5rem 1.35rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+section.card[data-etapa] .btn-limpar-respostas:hover {
+  background-color: var(--cor-erro);
+  color: #ffffff;
+}
+section.card[data-etapa] .btn.btnalt {
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 999px;
+  padding: 0.55rem 1.15rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+[data-tema="noite"] section.card[data-etapa] .btn.btnalt {
+  background-color: var(--cor-superficie-secundaria);
+  color: var(--cor-texto);
+}
+section.card[data-etapa] .btn.btnalt:hover {
+  border-color: var(--cor-principal);
+  background-color: var(--cor-superficie-destaque);
+}
+section.card[data-etapa] .btn.btnalt.active {
+  background-color: var(--cor-principal);
+  border-color: var(--cor-principal);
+  color: var(--cor-texto-botao);
+}
+.btn-reiniciar-atividade,
+[id^="reiniciarAtividade"] {
+  background-color: transparent;
+  color: var(--cor-principal);
+  border: 1.5px solid var(--cor-principal);
+  border-radius: 999px;
+  padding: 0.55rem 1.35rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.btn-reiniciar-atividade:hover,
+[id^="reiniciarAtividade"]:hover {
+  background-color: var(--cor-principal);
+  color: var(--cor-texto-botao);
+  border-color: var(--cor-principal);
+}
+[data-tema="noite"] .btn-reiniciar-atividade,
+[data-tema="noite"] [id^="reiniciarAtividade"] {
+  background-color: transparent;
+  color: var(--cor-principal);
+  border-color: var(--cor-principal);
+}
+[data-tema="noite"] .btn-reiniciar-atividade:hover,
+[data-tema="noite"] [id^="reiniciarAtividade"]:hover {
+  background-color: var(--cor-principal);
+  color: var(--cor-texto-botao);
+  border-color: var(--cor-principal);
+}
+section.card.card_atv1,
+section.card.card_atv1 .card-body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+section.card.card_atv1 .border {
+  background-color: var(--cor-superficie);
+  border-color: var(--cor-borda);
+  color: var(--cor-texto);
+}
+[data-tema="noite"] section.card.card_atv1 .border {
+  background-color: var(--cor-superficie-secundaria);
+  border-color: var(--cor-borda);
+  color: var(--cor-texto);
+}
+section.card.card_atv1 code {
+  color: var(--cor-codigo);
+}
+section.card.card_atv1 table.table {
+  --bs-table-color: var(--cor-texto);
+  --bs-table-bg: var(--cor-superficie);
+  --bs-table-border-color: var(--cor-borda);
+  color: var(--cor-texto);
+  background-color: var(--cor-superficie);
+  border-color: var(--cor-borda);
+}
+section.card.card_atv1 table.table thead th {
+  --bs-table-bg: var(--cor-superficie-secundaria);
+  --bs-table-color: var(--cor-texto);
+  background-color: var(--cor-superficie-secundaria);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+}
+section.card.card_atv1 table.table tbody td,
+section.card.card_atv1 table.table tbody th {
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+}
+[data-tema="noite"] section.card.card_atv1 table.table {
+  --bs-table-color: var(--cor-texto);
+  --bs-table-bg: var(--cor-superficie);
+  --bs-table-border-color: var(--cor-borda);
+  color: var(--cor-texto);
+  background-color: var(--cor-superficie);
+}
+[data-tema="noite"] section.card.card_atv1 table.table thead th {
+  --bs-table-bg: var(--cor-superficie-secundaria);
+  --bs-table-color: var(--cor-texto);
+  background-color: var(--cor-superficie-secundaria);
+  color: var(--cor-texto);
+}
+[data-tema="noite"] section.card.card_atv1 table.table tbody td,
+[data-tema="noite"] section.card.card_atv1 table.table tbody th {
+  color: var(--cor-texto);
+}
+section.card.card_atv1 table.table code {
+  color: var(--cor-codigo);
+}

@@ -1,0 +1,254 @@
+main.container {
+  max-width: 1220px;
+}
+.voltar-niveis {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--cor-texto);
+  font-weight: 600;
+  font-size: 0.95rem;
+  opacity: 0.85;
+  transition: color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+.voltar-niveis:hover {
+  color: var(--cor-principal);
+  opacity: 1;
+  transform: translateX(-2px);
+}
+.hero-atv {
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 18px;
+  padding: 2.25rem 2.5rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+.hero-atv h1 {
+  font-size: 2.65rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--cor-texto);
+}
+.hero-atv .texthero {
+  color: var(--cor-principal);
+}
+.hero-atv .lead {
+  font-size: 1.05rem;
+  color: var(--cor-texto);
+  opacity: 0.85;
+}
+.hero-img {
+  max-width: 240px;
+  width: 100%;
+  height: auto;
+}
+.badgeatv {
+  display: inline-block;
+  background-color: var(--cor-principal);
+  color: var(--cor-texto-botao);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+.hero-atv .progress {
+  height: 18px;
+  background-color: var(--cor-superficie-secundaria);
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.hero-atv .progress-bar.colorbar,
+#barraProgresso {
+  background-color: var(--cor-principal);
+  color: var(--cor-texto-botao);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: width 0.3s ease, background-color 0.25s ease;
+}
+.como-funciona {
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 16px;
+  padding: 1.25rem 1.75rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+}
+.passo-icon {
+  font-size: 1.45rem;
+  color: var(--cor-principal);
+  flex-shrink: 0;
+}
+.passo h6 {
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+.passo p {
+  font-size: 0.9rem;
+  color: var(--cor-texto);
+  opacity: 0.8;
+}
+section.card[data-etapa] {
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+.card_atv1 {
+  padding: 2rem 2.25rem;
+}
+.card_atv1 > h2 {
+  font-weight: 800;
+  color: var(--cor-texto);
+}
+.atv-card {
+  background-color: var(--cor-superficie-secundaria);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+.atv-card h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+.atv-card h4 i {
+  color: var(--cor-principal);
+}
+.atv-card p,
+.p_atv {
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+.codes {
+  color: var(--cor-principal);
+  font-weight: 600;
+}
+.atv-card pre {
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+.atv-card pre code,
+#codebox,
+.calc {
+  color: var(--cor-texto);
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+.atv-card .table {
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+  background-color: var(--cor-superficie);
+}
+.atv-card .table th,
+.atv-card .table td {
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+  padding: 0.65rem 0.85rem;
+}
+.atv-card .table thead th {
+  font-weight: 700;
+  background-color: var(--cor-superficie-secundaria);
+}
+.dica-box {
+  background-color: rgba(221, 0, 49, 0.08);
+  border: 1.5px solid var(--cor-principal);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  color: var(--cor-texto);
+}
+[data-tema="noite"] .dica-box {
+  background-color: rgba(255, 77, 121, 0.12);
+}
+.dica-box i {
+  color: var(--cor-principal);
+}
+.atv-card .form-label {
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+.atv-card .form-control {
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.95rem;
+}
+.atv-card .form-control:focus {
+  border-color: var(--cor-principal);
+  box-shadow: 0 0 0 0.2rem rgba(221, 0, 49, 0.18);
+}
+[data-tema="noite"] .atv-card .form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 77, 121, 0.22);
+}
+.btnatv_1 {
+  background-color: var(--cor-principal);
+  color: var(--cor-texto-botao);
+  border: 1.5px solid var(--cor-principal);
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.btnatv_1:hover {
+  background-color: var(--cor-principal-hover);
+  border-color: var(--cor-principal-hover);
+  color: var(--cor-texto-botao);
+}
+.btnalt {
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.65rem 1rem;
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.btnalt:hover {
+  border-color: var(--cor-principal);
+  color: var(--cor-principal);
+}
+.btnalt.active {
+  background-color: var(--cor-principal);
+  border-color: var(--cor-principal);
+  color: var(--cor-texto-botao);
+}
+@media (max-width: 991.98px) {
+  .hero-atv {
+    padding: 1.75rem;
+  }
+  .hero-img {
+    max-width: 190px;
+    margin-top: 1.5rem;
+  }
+}
+@media (max-width: 767.98px) {
+  .hero-atv,
+  .card_atv1,
+  .como-funciona {
+    padding: 1.25rem;
+    border-radius: 14px;
+  }
+  .hero-atv h1 {
+    font-size: 2rem;
+  }
+  .atv-card {
+    padding: 1.15rem;
+  }
+}

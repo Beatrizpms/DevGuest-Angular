@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guia Teórico • DevQuest Angular — Nível 1</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="./assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/css/import.css" rel="stylesheet" />
+</head>
+<body>
+    <nav class="navbar-custom" aria-label="Navegação principal">
+        <div class="navbar-conteudo">
+            <a class="navbar-logo" href="index.html">DevQuest <span>Angular</span></a>
+            <div class="navbar-links">
+               <a href="minhaPagina.html">Minha página</a>
+               <a href="index.html">atividades</a>
+            </div>
+            <div class="controle-tema">
+                <button id="btnTema" class="btn-tema" type="button" aria-label="Ativar modo noite" aria-pressed="false">
+                    <span class="btn-tema-sol" aria-hidden="true">🌞</span>
+                    <span class="btn-tema-bolinha" aria-hidden="true"></span>
+                </button>
+                <span class="btn-tema-lua" aria-hidden="true">🌙</span>
+            </div>
+        </div>
+    </nav>
+    <main class="container py-4 py-lg-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10">
+                <div class="mb-4">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                        <span class="badge rounded-pill text-bg-danger px-3 py-2">
+                            DevQuest Angular • Nível 2 • Guia Teórico
+                        </span>
+                        <a href="index.html" class="text-decoration-none small">
+                            <i class="bi bi-arrow-left me-1"></i>Voltar aos níveis
+                        </a>
+                    </div>
+                    <h1 class="h2 fw-bold mb-2">Guia Teórico: Fundamentos do Angular</h1>
+                    <p class="mb-0">
+                        Entenda os conceitos centrais com analogias simples e use a tabela de sintaxe como consulta
+                        rápida durante os exercícios.
+                    </p>
+                </div>
+                <section class="card card_atv1 mb-4" aria-labelledby="titulo-teoria-atv2">
+                    <div class="card-body p-4">
+                        <span class="badge text-bg-secondary mb-2">Nível 1 • Conteúdo da Atividade 2</span>
+                        <h2 id="titulo-teoria-atv2" class="h4 fw-bold mb-3">
+                            <i class="bi bi-diagram-3 me-2"></i>Componentes, Formulários, Services e Pipes
+                        </h2>
+                        <div class="row g-3 mb-4">
+                            <div class="col-12 col-md-6">
+                                <div class="p-3 border rounded-4 h-100">
+                                    <h3 class="h6 fw-bold mb-1">1. Comunicação entre Componentes — Transmissor e
+                                        receptor</h3>
+                                    <p class="small mb-0">
+                                        O pai envia valores para o filho com <code>input()</code> e o filho avisa o pai
+                                        com
+                                        <code>output()</code> e <code>.emit(...)</code>.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="p-3 border rounded-4 h-100">
+                                    <h3 class="h6 fw-bold mb-1">2. Formulários e Validação — Fiscal de conferência</h3>
+                                    <p class="small mb-0">
+                                        <code>FormControl</code> e <code>Validators</code> conferem regras, enquanto
+                                        <code>invalid</code>, <code>touched</code> e <code>dirty</code> ajudam a exibir
+                                        erros no momento certo.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="p-3 border rounded-4 h-100">
+                                    <h3 class="h6 fw-bold mb-1">3. Services e Injeção de Dependência — Central
+                                        compartilhada</h3>
+                                    <p class="small mb-0">
+                                        Serviços com <code>providedIn: 'root'</code> centralizam lógica e são obtidos
+                                        nas classes
+                                        com <code>inject()</code>.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="p-3 border rounded-4 h-100">
+                                    <h3 class="h6 fw-bold mb-1">4. Dados Assíncronos e Pipes — Tradutor de vitrine</h3>
+                                    <p class="small mb-0">
+                                        Pipes formatam valores no template com <code>|</code>, e o pipe
+                                        <code>async</code> lida com
+                                        <code>Observable</code> e <code>Promise</code> automaticamente.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Etapa</th>
+                                        <th scope="col">Sintaxe</th>
+                                        <th scope="col">O que significa</th>
+                                        <th scope="col">Explicação simples</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1. Comunicação entre Componentes</td>
+                                        <td><code>prop = input&lt;Tipo&gt;(valorInicial)</code></td>
+                                        <td>Entrada de dados no filho</td>
+                                        <td>Recebe um valor vindo do componente pai de forma reativa no componente
+                                            filho.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>1. Comunicação entre Componentes</td>
+                                        <td><code>evento = output&lt;Tipo&gt;()</code></td>
+                                        <td>Emissão de evento do filho</td>
+                                        <td>Cria um evento no filho para notificar o componente pai quando uma ação
+                                            ocorre.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>1. Comunicação entre Componentes</td>
+                                        <td><code>this.evento.emit(payload)</code></td>
+                                        <td>Disparo do evento</td>
+                                        <td>Envia o evento (e opcionalmente um dado) para quem estiver ouvindo no
+                                            template pai.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2. Formulários e Validação</td>
+                                        <td><code>new FormControl(valor, [Validators...])</code></td>
+                                        <td>Controle reativo com validadores</td>
+                                        <td>Cria um campo de formulário acompanhado de suas regras de validação e
+                                            estado.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2. Formulários e Validação</td>
+                                        <td><code>Validators.required</code> / <code>Validators.minLength(n)</code></td>
+                                        <td>Validadores embutidos</td>
+                                        <td>Exige preenchimento obrigatório ou quantidade mínima de caracteres no
+                                            controle.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2. Formulários e Validação</td>
+                                        <td><code>campo.invalid &amp;&amp; (campo.touched || campo.dirty)</code></td>
+                                        <td>Estado de erro após interação</td>
+                                        <td>Verifica se o campo está inválido e já foi tocado ou modificado pelo
+                                            usuário.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3. Services e Injeção de Dependência</td>
+                                        <td><code>@Injectable({ providedIn: 'root' })</code></td>
+                                        <td>Serviço disponível na aplicação</td>
+                                        <td>Registra a classe no injetor raiz do Angular, permitindo compartilhamento e
+                                            tree-shaking.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3. Services e Injeção de Dependência</td>
+                                        <td><code>inject(MeuService)</code></td>
+                                        <td>Injeção de dependência</td>
+                                        <td>Solicita ao Angular a instância do serviço dentro da classe ou função de
+                                            inicialização.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4. Dados Assíncronos e Pipes</td>
+                                        <td><code>{{ valor | uppercase }}</code></td>
+                                        <td>Formatação no template</td>
+                                        <td>Transforma o valor exibido na tela (por exemplo, deixando o texto em
+                                            maiúsculas).</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4. Dados Assíncronos e Pipes</td>
+                                        <td><code>{{ fluxo$ | async }}</code></td>
+                                        <td>Assinatura de dados assíncronos</td>
+                                        <td>Assina um <code>Observable</code> ou <code>Promise</code>, 
+                                            renderiza o valor resolvido e cancela na destruição.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-4 d-flex flex-wrap gap-2">
+                            <a href="atividade2.html" class="btn btn-danger rounded-pill px-4">
+                                Ir para a Atividade Interativa
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <footer class="rodape">
+        <div class="container">
+            <div class="rodape-linha">
+                <div class="rodape-esquerda">
+                    <a class="rodape-logo" href="index.html">DevQuest <span>Angular</span></a>
+                    <p class="rodape-autoria">
+                        Desenvolvido por Beatriz de Pontes Militão da Silva
+                    </p>
+                </div>
+                <p class="rodape-direitos">
+                    &copy; 2026. Todos os direitos reservados a Cast
+                </p>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/guiaTeorico2.js"></script>
+    <script src="assets/js/navbar.js"></script>
+</body>
+</html>

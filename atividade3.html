@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevQuest Angular • Nível 3</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="./assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/css/import.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar-custom" aria-label="Navegação principal">
+    <div class="navbar-conteudo">
+      <a class="navbar-logo" href="index.html">DevQuest <span>Angular</span></a>
+      <div class="navbar-links">
+         <a href="minhaPagina.html">Minha página</a>
+         <a href="index.html">atividades</a>
+      </div>
+      <div class="controle-tema">
+        <button id="btnTema" class="btn-tema" type="button" aria-label="Ativar modo noite" aria-pressed="false">
+          <span class="btn-tema-sol" aria-hidden="true">🌞</span>
+          <span class="btn-tema-bolinha" aria-hidden="true"></span>
+        </button>
+        <span class="btn-tema-lua" aria-hidden="true">🌙</span>
+      </div>
+    </div>
+  </nav>
+  <main class="container py-4 py-lg-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-xl-11">
+        <div class="mb-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <span class="badge rounded-pill text-bg-danger px-3 py-2">
+              DevQuest Angular • Nível 1 • Atividade 3
+            </span>
+            <div class="d-flex align-items-center gap-3 small">
+              <a href="conteudo-teorico/guiateorico3.html" class="text-decoration-none">
+                <i class="bi bi-book me-1"></i>Guia Teórico 3
+              </a>
+              <a href="index.html" class="text-decoration-none">
+                <i class="bi bi-arrow-left me-1"></i>Voltar aos níveis
+              </a>
+            </div>
+          </div>
+          <h1 class="h2 fw-bold mb-2">Atividade 3: Rotas, Guards, Ciclo de Vida e Desempenho</h1>
+          <p class="mb-0">
+            Avance etapa por etapa praticando navegação com rotas, proteção com guards e resolvers,
+            projeção de conteúdo e ciclo de vida, além de organização e desempenho.
+          </p>
+        </div>
+        <section class="card card_atv1 mb-4" data-etapa="1">
+          <div class="card-body p-4 p-lg-5">
+            <span class="small d-block mb-1">Etapa 1</span>
+            <h2 class="h2 fw-bold mb-4">Rotas e Navegação</h2>
+            <div class="row g-4 g-lg-5 align-items-start">
+              <div class="col-12 col-lg-6">
+                <h3 class="h5 fw-bold mb-3">
+                  <i class="bi bi-book me-2"></i>Teoria
+                </h3>
+                <p class="mb-3">
+                  O sistema de rotas associa caminhos de URL a componentes e renderiza a tela ativa no
+                  <code>&lt;router-outlet&gt;</code>.
+                </p>
+                <p class="mb-3">
+                  Para navegar a partir de templates sem recarregar a página, usa-se
+                  <code>routerLink</code> (e <code>Router</code> para navegação via código).
+                </p>
+                <pre class="p-3 rounded-3 mb-4">
+                    <code>&lt;a routerLink="/niveis"&gt;Níveis&lt;/a&gt;
+                      &lt;router-outlet&gt;&lt;/router-outlet&gt;
+                    </code>
+                </pre>
+                <div class="dica-box p-3 rounded-4">
+                  <div class="fw-bold mb-1">
+                    <i class="bi bi-lightbulb me-1"></i>Dica
+                  </div>
+                  <p class="mb-0 small">
+                    Aplique <code>routerLink="/caminho"</code> no elemento de navegação e garanta um
+                    <code>&lt;router-outlet&gt;</code> onde o componente da rota será exibido.
+                  </p>
+                </div>
+              </div>
+              <div class="col-12 col-lg-6">
+                <div class="atv-card mb-4" data-atividade="1.1">
+                  <h3 class="h5 fw-bold mb-2">
+                    <i class="bi bi-code-slash me-2"></i>Prática 1.1 — Link de navegação com routerLink
+                  </h3>
+                  <p class="mb-2">
+                    Escreva o binding <code>routerLink</code> apontando para a rota <code>'/perfil'</code>.
+                  </p>
+                  <label for="resposta1_1" class="form-label small mb-2">Digite o código:</label>
+                  <textarea
+                     id="resposta1_1"
+                     class="form-control mb-3"
+                     rows="3"
+                     placeholder="Exemplo: routerLink=&quot;/home&quot;">
+                    </textarea>
+                  <button
+                     type="button"
+                     id="verificar1_1"
+                     class="btn btnatv_1"
+                     data-verificar="1.1">
+                     Verificar resposta
+                  </button>
+                  <div id="feedback1_1" class="mt-2 small fw-semibold" aria-live="polite"></div>
+                </div>
+                <div class="atv-card" data-atividade="1.2">
+                  <h3 class="h5 fw-bold mb-2">
+                    <i class="bi bi-check2-circle me-2"></i>Prática 1.2 — Local de exibição da rota ativa
+                  </h3>
+                  <p class="mb-3">
+                    Qual elemento renderiza dinamicamente o componente correspondente à rota atual?
+                  </p>
+                  <div class="d-grid gap-2" role="group" aria-label="Alternativas da prática 1.2">
+                    <button type="button" class="btn btnalt" data-atividade="1.2" data-opcao="A">
+                      &lt;router-outlet&gt;&lt;/router-outlet&gt;
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="1.2" data-opcao="B">
+                      &lt;ng-template&gt;&lt;/ng-template&gt;
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="1.2" data-opcao="C">
+                      &lt;app-root&gt;&lt;/app-root&gt;
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="1.2" data-opcao="D">
+                      &lt;router-guard&gt;&lt;/router-guard&gt;
+                    </button>
+                  </div>
+                  <div id="feedback1_2" class="mt-2 small fw-semibold" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="card card_atv1 mb-4 d-none" data-etapa="2">
+          <div class="card-body p-4 p-lg-5">
+            <span class="small d-block mb-1">Etapa 2</span>
+            <h2 class="h2 fw-bold mb-4">Guards e Resolvers</h2>
+            <div class="row g-4 g-lg-5 align-items-start">
+              <div class="col-12 col-lg-6">
+                <h3 class="h5 fw-bold mb-3">
+                  <i class="bi bi-book me-2"></i>Teoria
+                </h3>
+                <p class="mb-3">
+                  <strong>Route Guards</strong> (como <code>CanActivateFn</code>) decidem se a navegação
+                  pode prosseguir ou redirecionar, enquanto <strong>Resolvers</strong>
+                  (<code>ResolveFn</code>) preparam dados antes de ativar a rota.
+                </p>
+                <p class="mb-3">
+                  Na configuração da rota, você registra guards em <code>canActivate</code> e resolvers em
+                  <code>resolve</code>.
+                </p>
+                <pre class="p-3 rounded-3 mb-4">
+                    <code>export const authGuard: CanActivateFn = () =&gt; {
+                      return true;
+                      };
+                     { path: 'painel', canActivate: [authGuard] }
+                    </code>
+                </pre>
+                <div class="dica-box p-3 rounded-4">
+                  <div class="fw-bold mb-1">
+                    <i class="bi bi-lightbulb me-1"></i>Dica
+                  </div>
+                  <p class="mb-0 small">
+                    Use <code>canActivate</code> para controlar acesso à rota e <code>resolve</code>
+                    para buscar dados necessários antes da exibição do componente.
+                  </p>
+                </div>
+              </div>
+              <div class="col-12 col-lg-6">
+                <div class="atv-card mb-4" data-atividade="2.1">
+                  <h3 class="h5 fw-bold mb-2">
+                    <i class="bi bi-code-slash me-2"></i>Prática 2.1 — Propriedade de proteção da rota
+                  </h3>
+                  <p class="mb-2">
+                    Escreva a propriedade da configuração de rota que recebe os guards de ativação
+                    (<code>canActivate</code>).
+                  </p>
+                  <label for="resposta2_1" class="form-label small mb-2">Digite o código:</label>
+                  <textarea
+                     id="resposta2_1"
+                     class="form-control mb-3"
+                     rows="3"
+                     placeholder="Exemplo: canActivate: [authGuard]">
+                  </textarea>
+                  <button
+                     type="button"
+                     id="verificar2_1"
+                     class="btn btnatv_1"
+                     data-verificar="2.1">
+                     Verificar resposta
+                  </button>
+                  <div id="feedback2_1" class="mt-2 small fw-semibold" aria-live="polite"></div>
+                </div>
+                <div class="atv-card" data-atividade="2.2">
+                  <h3 class="h5 fw-bold mb-2">
+                    <i class="bi bi-check2-circle me-2"></i>Prática 2.2 — Função de um Resolver
+                  </h3>
+                  <p class="mb-3">
+                    Qual é o papel principal de um <strong>Resolver</strong> em uma rota do Angular?
+                  </p>
+                  <div class="d-grid gap-2" role="group" aria-label="Alternativas da prática 2.2">
+                    <button type="button" class="btn btnalt" data-atividade="2.2" data-opcao="A">
+                      Obter ou preparar dados antes de concluir a ativação da rota
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="2.2" data-opcao="B">
+                      Compilar arquivos CSS em tempo de execução
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="2.2" data-opcao="C">
+                      Substituir o navegador por um servidor local
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="2.2" data-opcao="D">
+                      Bloquear todos os eventos de clique da página
+                    </button>
+                  </div>
+                  <div id="feedback2_2" class="mt-2 small fw-semibold" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="card card_atv1 mb-4 d-none" data-etapa="3">
+          <div class="card-body p-4 p-lg-5">
+            <span class="small d-block mb-1">Etapa 3</span>
+            <h2 class="h2 fw-bold mb-4">Composição Avançada e Ciclo de Vida</h2>
+            <div class="row g-4 g-lg-5 align-items-start">
+              <div class="col-12 col-lg-6">
+                <h3 class="h5 fw-bold mb-3">
+                  <i class="bi bi-book me-2"></i>Teoria
+                </h3>
+                <p class="mb-3">
+                  Com <code>&lt;ng-content&gt;</code>, um componente projeta conteúdo HTML enviado de
+                  fora, favorecendo componentes reutilizáveis como modais, cartões e painéis.
+                </p>
+                <p class="mb-3">
+                  No ciclo de vida do componente, <code>ngOnInit</code> executa inicializações após a
+                  entrada inicial de dados, e <code>ngOnDestroy</code> limpa recursos ao destruir o
+                  componente.
+                </p>
+                <pre class="p-3 rounded-3 mb-4">
+                    <code>&lt;div class="cartao"&gt;
+                     &lt;ng-content&gt;&lt;/ng-content&gt;
+                     &lt;/div&gt;
+                    </code>
+                </pre>
+                <div class="dica-box p-3 rounded-4">
+                  <div class="fw-bold mb-1">
+                    <i class="bi bi-lightbulb me-1"></i>Dica
+                  </div>
+                  <p class="mb-0 small">
+                    Use <code>&lt;ng-content&gt;</code> para encaixar marcação externa e
+                    <code>ngOnDestroy</code> para encerrar assinaturas ou timers.
+                  </p>
+                </div>
+              </div>
+                <div class="atv-card mb-4" data-atividade="3.1">
+                  <h3 class="h5 fw-bold mb-2">
+                    <i class="bi bi-code-slash me-2"></i>Prática 3.1 — Projeção de conteúdo
+                  </h3>
+                  <p class="mb-2">
+                    Escreva a tag usada dentro de um componente para projetar conteúdo externo
+                    (<code>&lt;ng-content&gt;&lt;/ng-content&gt;</code>).
+                  </p>
+                  <label for="resposta3_1" class="form-label small mb-2">Digite o código:</label>
+                  <textarea
+                     id="resposta3_1"
+                     class="form-control mb-3"
+                     rows="3"
+                     placeholder="Exemplo: <ng-content></ng-content>">
+                  </textarea>
+                  <button
+                     type="button"
+                     id="verificar3_1"
+                     class="btn btnatv_1"
+                     data-verificar="3.1">
+                     Verificar resposta
+                  </button>
+                  <div id="feedback3_1" class="mt-2 small fw-semibold" aria-live="polite"></div>
+                </div>
+                <div class="atv-card" data-atividade="3.2">
+                  <h3 class="h5 fw-bold mb-2">
+                    <i class="bi bi-check2-circle me-2"></i>Prática 3.2 — Limpeza ao destruir o componente
+                  </h3>
+                  <p class="mb-3">
+                    Qual gancho do ciclo de vida é indicado para limpar assinaturas ou temporizadores
+                    quando o componente é destruído?
+                  </p>
+                  <div class="d-grid gap-2" role="group" aria-label="Alternativas da prática 3.2">
+                    <button type="button" class="btn btnalt" data-atividade="3.2" data-opcao="A">
+                      ngOnDestroy
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="3.2" data-opcao="B">
+                      ngAfterViewChecked
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="3.2" data-opcao="C">
+                      ngDoCheckOnly
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="3.2" data-opcao="D">
+                      ngOnRouteStart
+                    </button>
+                  </div>
+                  <div id="feedback3_2" class="mt-2 small fw-semibold" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="card card_atv1 mb-4 d-none" data-etapa="4">
+          <div class="card-body p-4 p-lg-5">
+            <span class="small d-block mb-1">Etapa 4</span>
+            <h2 class="h2 fw-bold mb-4">Organização e Desempenho</h2>
+            <div class="row g-4 g-lg-5 align-items-start">
+              <div class="col-12 col-lg-6">
+                <h3 class="h5 fw-bold mb-3">
+                  <i class="bi bi-book me-2"></i>Teoria
+                </h3>
+                <p class="mb-3">
+                  Organizar o código por funcionalidade e carregar rotas sob demanda com
+                  <code>loadComponent</code> / <code>loadChildren</code> reduz o bundle inicial e
+                  melhora o tempo de carregamento.
+                </p>
+                <p class="mb-3">
+                  Em listas repetidas com <code>@for</code>, informar <code>track</code> evita
+                  recriar elementos do DOM sem necessidade quando a lista muda.
+                </p>
+
+                <pre class="p-3 rounded-3 mb-4">
+                    <code>{
+                      path: 'relatorios',
+                      loadComponent: () =&gt; import('./relatorios.component')
+                      }
+                   </code>
+               </pre>
+                <div class="dica-box p-3 rounded-4">
+                  <div class="fw-bold mb-1">
+                    <i class="bi bi-lightbulb me-1"></i>Dica
+                  </div>
+                  <p class="mb-0 small">
+                    Use <code>loadComponent</code> para lazy loading de rotas e sempre defina uma
+                    chave estável no <code>track</code> do <code>@for</code>.
+                  </p>
+                </div>
+              </div>
+              <div class="col-12 col-lg-6">
+                <div class="atv-card mb-4" data-atividade="4.1">
+                  <h3 class="h5 fw-bold mb-2">
+                    <i class="bi bi-code-slash me-2"></i>Prática 4.1 — Carregamento sob demanda na rota
+                  </h3>
+                  <p class="mb-2">
+                    Escreva a propriedade de rota usada para lazy loading de um componente standalone
+                    (<code>loadComponent</code>).
+                  </p>
+                  <label for="resposta4_1" class="form-label small mb-2">Digite o código:</label>
+                  <textarea
+                    id="resposta4_1"
+                    class="form-control mb-3"
+                    rows="3"
+                    placeholder="Exemplo: loadComponent: () => import('./pagina.component')">
+                  </textarea>
+                  <button
+                     type="button"
+                     id="verificar4_1"
+                     class="btn btnatv_1"
+                     data-verificar="4.1">
+                     Verificar resposta
+                  </button>
+                  <div id="feedback4_1" class="mt-2 small fw-semibold" aria-live="polite"></div>
+                </div>
+                <div class="atv-card" data-atividade="4.2">
+                  <h3 class="h5 fw-bold mb-2">
+                    <i class="bi bi-check2-circle me-2"></i>Prática 4.2 — Benefício do track em @for
+                  </h3>
+                  <p class="mb-3">
+                    Por que definir <code>track</code> em um bloco <code>@for</code> ajuda no desempenho?
+                  </p>
+                  <div class="d-grid gap-2" role="group" aria-label="Alternativas da prática 4.2">
+                    <button type="button" class="btn btnalt" data-atividade="4.2" data-opcao="A">
+                      Permite identificar cada item e evitar recriação desnecessária de nós no DOM
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="4.2" data-opcao="B">
+                      Converte automaticamente arrays em objetos CSS
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="4.2" data-opcao="C">
+                      Dispensa o uso de rotas em toda a aplicação
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="4.2" data-opcao="D">
+                      Impede qualquer atualização de tela quando o estado muda
+                    </button>
+                  </div>
+                  <div id="feedback4_2" class="mt-2 small fw-semibold" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="text-center mt-4">
+          <button
+             type="button"
+             id="reiniciarAtividade3"
+             class="btn btn-reiniciar-atividade">
+             <i class="bi bi-arrow-counterclockwise me-1"></i>Reiniciar atividade
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+   <footer class="rodape">
+    <div class="container">
+      <div class="rodape-linha">
+        <div class="rodape-esquerda">
+          <a class="rodape-logo" href="index.html">DevQuest <span>Angular</span></a>
+          <p class="rodape-autoria">
+            Desenvolvido por Beatriz de Pontes Militão da Silva
+          </p>
+        </div>
+        <p class="rodape-direitos">
+          &copy; 2026. Todos os direitos reservados a Cast
+        </p>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/atividade3.js"></script>
+  <script src="assets/js/navbar.js"></script>
+</body>
+</html>

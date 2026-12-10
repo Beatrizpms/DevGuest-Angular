@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevQuest Angular • Nível 2 </title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="./assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/css/import.css" rel="stylesheet" />
+</head>
+<body>
+ <nav class="navbar-custom" aria-label="Navegação principal">
+    <div class="navbar-conteudo">
+      <a class="navbar-logo" href="index.html">DevQuest <span>Angular</span></a>
+      <div class="navbar-links">
+        <a href="minhaPagina.html">Minha página</a>
+        <a href="index.html">atividades</a>
+      </div>
+      <div class="controle-tema">
+        <button id="btnTema" class="btn-tema" type="button" aria-label="Ativar modo noite" aria-pressed="false">
+          <span class="btn-tema-sol" aria-hidden="true">🌞</span>
+          <span class="btn-tema-bolinha" aria-hidden="true"></span>
+        </button>
+        <span class="btn-tema-lua" aria-hidden="true">🌙</span>
+      </div>
+    </div>
+  </nav>
+  <main class="container py-4 py-lg-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-xl-11">
+        <section class="card card_atv1 mb-4" data-etapa="1">
+          <div class="card-body p-4 p-lg-5">
+            <span class="small d-block mb-1">Etapa 1</span>
+            <h1 class="h2 fw-bold mb-4">Comunicação entre Componentes</h1>
+            <div class="row g-4 g-lg-5 align-items-start">
+              <div class="col-12 col-lg-6">
+                <h2 class="h5 fw-bold mb-3">
+                  <i class="bi bi-book me-2"></i>Teoria
+                </h2>
+                <p class="mb-3">
+                  Componentes trocam informações de forma clara: o pai envia dados para o filho com
+                  <code>input()</code> e o filho avisa o pai quando algo acontece usando
+                  <code>output()</code>.
+                </p>
+                <p class="mb-3">
+                  No template do componente pai, o valor entra via property binding e o evento do filho é
+                  escutado com event binding.
+                </p>
+                <pre class="p-3 rounded-3 mb-4">
+                  <code>usuario = input&lt;string&gt;('');
+                    aoExcluir = output&lt;number&gt;();
+                    remover() {
+                    this.aoExcluir.emit(1);
+                    }
+                  </code>
+                </pre>
+                <div class="dica-box p-3 rounded-4">
+                  <div class="fw-bold mb-1">
+                    <i class="bi bi-lightbulb me-1"></i>Dica
+                  </div>
+                  <p class="mb-0 small">
+                    Use <code>input()</code> para dados que vêm de fora e <code>output()</code> com
+                    <code>.emit(...)</code> para disparar eventos para o componente pai.
+                  </p>
+                </div>
+              </div>
+              <div class="col-12 col-lg-6">
+                <div class="atv-card mb-4" data-atividade="1.1">
+                  <h2 class="h5 fw-bold mb-2">
+                    <i class="bi bi-code-slash me-2"></i>Prática 1.1 — Entrada com input()
+                  </h2>
+                  <p class="mb-2">
+                    Escreva a declaração de entrada chamada <code>titulo</code> usando <code>input()</code>.
+                  </p>
+                  <label for="resposta1_1" class="form-label small mb-2">Digite o código:</label>
+                  <textarea
+                    id="resposta1_1"
+                    class="form-control mb-3"
+                    rows="3"
+                    placeholder="Exemplo: titulo = input&lt;string&gt;('')"
+                  ></textarea>
+                  <button
+                     type="button"
+                     id="verificar1_1"
+                     class="btn btnatv_1"
+                     data-verificar="1.1">
+                     Verificar resposta
+                  </button>
+                  <div id="feedback1_1" class="mt-2 small fw-semibold" aria-live="polite"></div>
+                </div>
+                <div class="atv-card" data-atividade="1.2">
+                  <h2 class="h5 fw-bold mb-2">
+                    <i class="bi bi-check2-circle me-2"></i>Prática 1.2 — Evento do filho para o pai
+                  </h2>
+                  <p class="mb-3">
+                    Qual recurso permite que um componente filho emita um evento para o componente pai?
+                  </p>
+                  <div class="d-grid gap-2" role="group" aria-label="Alternativas da prática 1.2">
+                    <button type="button" class="btn btnalt" data-atividade="1.2" data-opcao="A">
+                      input()
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="1.2" data-opcao="B">
+                      output()
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="1.2" data-opcao="C">
+                      @for
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="1.2" data-opcao="D">
+                      pipe
+                    </button>
+                  </div>
+                  <div id="feedback1_2" class="mt-2 small fw-semibold" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="card card_atv1 mb-4 d-none" data-etapa="2">
+          <div class="card-body p-4 p-lg-5">
+            <span class="small d-block mb-1">Etapa 2</span>
+            <h2 class="h2 fw-bold mb-4">Formulários e Validação</h2>
+            <div class="row g-4 g-lg-5 align-items-start">
+              <div class="col-12 col-lg-6">
+                <h3 class="h5 fw-bold mb-3">
+                  <i class="bi bi-book me-2"></i>Teoria
+                </h3>
+                <p class="mb-3">
+                  Em Reactive Forms, controles como <code>FormControl</code> recebem validadores de
+                  <code>Validators</code> para verificar regras como obrigatoriedade ou tamanho mínimo.
+                </p>
+                <p class="mb-3">
+                  Para não exibir erros antes da hora, costuma-se checar se o campo está inválido e já
+                  foi tocado (<code>touched</code>) ou alterado (<code>dirty</code>).
+                </p>
+                <pre class="p-3 rounded-3 mb-4">
+                  <code>nome = new FormControl('', [
+                   Validators.required,
+                   Validators.minLength(3)
+                   ]);
+                  </code>
+                </pre>
+                <div class="dica-box p-3 rounded-4">
+                  <div class="fw-bold mb-1">
+                    <i class="bi bi-lightbulb me-1"></i>Dica
+                  </div>
+                  <p class="mb-0 small">
+                    Use <code>Validators.required</code> quando o campo não pode ficar vazio e valide
+                    <code>invalid</code> junto com <code>touched</code> ou <code>dirty</code>.
+                  </p>
+                </div>
+              </div>
+              <div class="col-12 col-lg-6">
+                <div class="atv-card mb-4" data-atividade="2.1">
+                  <h3 class="h5 fw-bold mb-2">
+                    <i class="bi bi-code-slash me-2"></i>Prática 2.1 — Validador obrigatório
+                  </h3>
+                  <p class="mb-2">
+                    Escreva o validador do Angular que exige preenchimento obrigatório no campo.
+                  </p>
+                  <label for="resposta2_1" class="form-label small mb-2">Digite o código:</label>
+                  <textarea
+                    id="resposta2_1"
+                    class="form-control mb-3"
+                    rows="3"
+                    placeholder="Exemplo: Validators.required">
+                  </textarea>
+                  <button
+                    type="button"
+                    id="verificar2_1"
+                    class="btn btnatv_1"
+                    data-verificar="2.1">
+                    Verificar resposta
+                  </button>
+                  <div id="feedback2_1" class="mt-2 small fw-semibold" aria-live="polite"></div>
+                </div>
+                <div class="atv-card" data-atividade="2.2">
+                  <h3 class="h5 fw-bold mb-2">
+                    <i class="bi bi-check2-circle me-2"></i>Prática 2.2 — Exibição de erro no formulário
+                  </h3>
+                  <p class="mb-3">
+                    Qual combinação ajuda a mostrar mensagens de erro apenas após interação do usuário?
+                  </p>
+                  <div class="d-grid gap-2" role="group" aria-label="Alternativas da prática 2.2">
+                    <button type="button" class="btn btnalt" data-atividade="2.2" data-opcao="A">
+                      campo.invalid &amp;&amp; (campo.touched || campo.dirty)
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="2.2" data-opcao="B">
+                      campo.pristine &amp;&amp; campo.valid
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="2.2" data-opcao="C">
+                      campo.disabled &amp;&amp; campo.untouched
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="2.2" data-opcao="D">
+                      campo.value === null
+                    </button>
+                  </div>
+                  <div id="feedback2_2" class="mt-2 small fw-semibold" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="card card_atv1 mb-4 d-none" data-etapa="3">
+          <div class="card-body p-4 p-lg-5">
+            <span class="small d-block mb-1">Etapa 3</span>
+            <h2 class="h2 fw-bold mb-4">Services e Injeção de Dependência</h2>
+            <div class="row g-4 g-lg-5 align-items-start">
+              <div class="col-12 col-lg-6">
+                <h3 class="h5 fw-bold mb-3">
+                  <i class="bi bi-book me-2"></i>Teoria
+                </h3>
+                <p class="mb-3">
+                  Um <strong>Service</strong> centraliza regras de negócio ou acesso a dados para que
+                  vários componentes compartilhem a mesma lógica sem duplicar código.
+                </p>
+                <p class="mb-3">
+                  Com <code>providedIn: 'root'</code>, o Angular registra o serviço na raiz da aplicação,
+                  e você pode obtê-lo no componente com a função <code>inject()</code>.
+                </p>
+                <pre class="p-3 rounded-3 mb-4">
+                  <code>@Injectable({ providedIn: 'root' })
+                   export class TarefasService {}
+                   private tarefasService = inject(TarefasService);
+                  </code>
+                </pre>
+                <div class="dica-box p-3 rounded-4">
+                  <div class="fw-bold mb-1">
+                    <i class="bi bi-lightbulb me-1"></i>Dica
+                  </div>
+                  <p class="mb-0 small">
+                    Chame <code>inject(NomeDoServico)</code> na inicialização da classe para receber a
+                    instância gerenciada pelo Angular.
+                  </p>
+                </div>
+              </div>
+              <div class="col-12 col-lg-6">
+                <div class="atv-card mb-4" data-atividade="3.1">
+                  <h3 class="h5 fw-bold mb-2">
+                    <i class="bi bi-code-slash me-2"></i>Prática 3.1 — Injetando com inject()
+                  </h3>
+                  <p class="mb-2">
+                    Escreva a chamada que injeta <code>AuthService</code> usando <code>inject()</code>.
+                  </p>
+                  <label for="resposta3_1" class="form-label small mb-2">Digite o código:</label>
+                  <textarea
+                    id="resposta3_1"
+                    class="form-control mb-3"
+                    rows="3"
+                    placeholder="Exemplo: private authService = inject(AuthService)">
+                  </textarea>
+                  <button
+                    type="button"
+                    id="verificar3_1"
+                    class="btn btnatv_1"
+                    data-verificar="3.1">
+                    Verificar resposta
+                  </button>
+                  <div id="feedback3_1" class="mt-2 small fw-semibold" aria-live="polite"></div>
+                </div>
+                <div class="atv-card" data-atividade="3.2">
+                  <h3 class="h5 fw-bold mb-2">
+                    <i class="bi bi-check2-circle me-2"></i>Prática 3.2 — Escopo providedIn: 'root'
+                  </h3>
+                  <p class="mb-3">
+                    O que <code>providedIn: 'root'</code> garante em um service?
+                  </p>
+                  <div class="d-grid gap-2" role="group" aria-label="Alternativas da prática 3.2">
+                    <button type="button" class="btn btnalt" data-atividade="3.2" data-opcao="A">
+                      Disponibilidade na aplicação e apoio ao tree-shaking
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="3.2" data-opcao="B">
+                      Uso exclusivo dentro de arquivos CSS
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="3.2" data-opcao="C">
+                      Criação de um novo service a cada caractere digitado
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="3.2" data-opcao="D">
+                      Desativação automática de rotas
+                    </button>
+                  </div>
+                  <div id="feedback3_2" class="mt-2 small fw-semibold" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="card card_atv1 mb-4 d-none" data-etapa="4">
+          <div class="card-body p-4 p-lg-5">
+            <span class="small d-block mb-1">Etapa 4</span>
+            <h2 class="h2 fw-bold mb-4">Dados Assíncronos e Pipes</h2>
+            <div class="row g-4 g-lg-5 align-items-start">
+              <div class="col-12 col-lg-6">
+                <h3 class="h5 fw-bold mb-3">
+                  <i class="bi bi-book me-2"></i>Teoria
+                </h3>
+                <p class="mb-3">
+                  <strong>Pipes</strong> transformam valores diretamente no template usando o operador
+                  <code>|</code>, como <code>uppercase</code>, <code>date</code> ou <code>currency</code>.
+                </p>
+                <p class="mb-3">
+                  Para dados assíncronos como <code>Observable</code> ou <code>Promise</code>, o
+                  <code>async</code> pipe assina o fluxo e exibe o valor quando ele chega.
+                </p>
+                <pre class="p-3 rounded-3 mb-4">
+                  <code>{{ nome | uppercase }}
+                   {{ usuarios$ | async }}
+                 </code>
+               </pre>
+                <div class="dica-box p-3 rounded-4">
+                  <div class="fw-bold mb-1">
+                    <i class="bi bi-lightbulb me-1"></i>Dica
+                  </div>
+                  <p class="mb-0 small">
+                    Escreva <code>| uppercase</code> para maiúsculas e <code>| async</code> para
+                    consumir dados assíncronos direto no template.
+                  </p>
+                </div>
+              </div>
+              <div class="col-12 col-lg-6">
+                <div class="atv-card mb-4" data-atividade="4.1">
+                  <h3 class="h5 fw-bold mb-2">
+                    <i class="bi bi-code-slash me-2"></i>Prática 4.1 — Formatando texto com Pipe
+                  </h3>
+                  <p class="mb-2">
+                    Escreva a interpolação para exibir <code>curso</code> em maiúsculas com <code>uppercase</code>.
+                  </p>
+                  <label for="resposta4_1" class="form-label small mb-2">Digite o código:</label>
+                  <textarea
+                    id="resposta4_1"
+                    class="form-control mb-3"
+                    rows="3"
+                    placeholder="Exemplo: {{ titulo | uppercase }}">
+                 </textarea>
+                  <button
+                    type="button"
+                    id="verificar4_1"
+                    class="btn btnatv_1"
+                    data-verificar="4.1">
+                    Verificar resposta
+                  </button>
+                  <div id="feedback4_1" class="mt-2 small fw-semibold" aria-live="polite"></div>
+                </div>
+                <div class="atv-card" data-atividade="4.2">
+                  <h3 class="h5 fw-bold mb-2">
+                    <i class="bi bi-check2-circle me-2"></i>Prática 4.2 — Pipe para dados assíncronos
+                  </h3>
+                  <p class="mb-3">
+                    Qual pipe resolve um <code>Observable</code> ou <code>Promise</code> no template?
+                  </p>
+                  <div class="d-grid gap-2" role="group" aria-label="Alternativas da prática 4.2">
+                    <button type="button" class="btn btnalt" data-atividade="4.2" data-opcao="A">
+                      async
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="4.2" data-opcao="B">
+                      json
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="4.2" data-opcao="C">
+                      lowercase
+                    </button>
+                    <button type="button" class="btn btnalt" data-atividade="4.2" data-opcao="D">
+                      titlecase
+                    </button>
+                  </div>
+                  <div id="feedback4_2" class="mt-2 small fw-semibold" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="text-center mt-4">
+          <button
+            type="button"
+            id="reiniciarAtividade2"
+            class="btn btn-reiniciar-atividade">
+            <i class="bi bi-arrow-counterclockwise me-1"></i>Reiniciar atividade
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+ <footer class="rodape">
+    <div class="container">
+      <div class="rodape-linha">
+        <div class="rodape-esquerda">
+          <a class="rodape-logo" href="index.html">DevQuest <span>Angular</span></a>
+          <p class="rodape-autoria">
+            Desenvolvido por Beatriz de Pontes Militão da Silva
+          </p>
+        </div>
+        <p class="rodape-direitos">
+          &copy; 2026. Todos os direitos reservados a Cast
+        </p>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/atividade2.js"></script>
+  <script src="assets/js/navbar.js"></script>
+</body>
+</html>

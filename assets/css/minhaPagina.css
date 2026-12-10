@@ -1,0 +1,155 @@
+.mp-pagina {
+  max-width: 980px;
+}
+.mp-card {
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 18px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+[data-tema="noite"] .mp-card {
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+.mp-titulo {
+  margin-bottom: 1.15rem;
+}
+.mp-titulo h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+.mp-titulo p {
+  margin-bottom: 0;
+  opacity: 0.85;
+}
+.mp-titulo .texthero {
+  color: var(--cor-principal);
+}
+.mp-perfil {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.15rem;
+}
+.mp-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: var(--cor-principal);
+  color: var(--cor-texto-botao);
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.mp-perfil-divisor {
+  width: 1px;
+  align-self: stretch;
+  background-color: var(--cor-borda);
+}
+.mp-perfil-info {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.mp-perfil-info h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+.mp-selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background-color: rgba(221, 0, 49, 0.1);
+  color: var(--cor-principal);
+  border: 1px solid rgba(221, 0, 49, 0.25);
+  margin-bottom: 0.45rem;
+}
+[data-tema="noite"] .mp-selo {
+  background-color: rgba(255, 77, 121, 0.15);
+  border-color: rgba(255, 77, 121, 0.35);
+}
+.mp-perfil-info p {
+  margin-bottom: 0;
+  font-size: 0.94rem;
+  opacity: 0.9;
+}
+.mp-card-cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.mp-card-cab h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.mp-card-cab h2 i {
+  color: var(--cor-principal);
+}
+#progressoTexto {
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.mp-barra-geral {
+  height: 20px;
+  border-radius: 999px;
+  background-color: var(--cor-superficie-secundaria);
+  border: 1px solid var(--cor-borda);
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+.mp-barra-laranja {
+  background-color: var(--cor-principal);
+  color: var(--cor-texto-botao);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: width 0.35s ease;
+}
+.mp-niveis {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.mp-niveis li {
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background-color: var(--cor-superficie-secundaria);
+  border: 1px solid var(--cor-borda);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.mp-niveis li:hover {
+  border-color: var(--cor-principal);
+}
+.mp-niveis a {
+  color: var(--cor-texto);
+  transition: color 0.2s ease;
+}
+.mp-niveis a:hover {
+  color: var(--cor-principal);
+}
+.mp-niveis .progress {
+  background-color: var(--cor-fundo);
+  border-radius: 999px;
+  overflow: hidden;
+}
